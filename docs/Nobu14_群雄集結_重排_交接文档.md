@@ -230,3 +230,17 @@ v2 数据实测：
 - `旗` 未同步（原版里本来就有势力内部不一致）。
 - 公主军团改变后，游戏里婚姻/外交等系统是否异常，需实测。
 - 编辑器是“本机专用”版本（直接读工作区导出文件和工作区路径），不做通用化。
+
+
+## 11. 2026-12-29 GitHub 上传
+
+用户要求把代码和研究记录保存到 GitHub。已上传：
+
+- 仓库：https://github.com/wzx911/nobu14-scenario-randomizer （公开）
+- 描述里写了中文名「信长之野望14PK 群雄集結(sceda07) 随机剧本生成工具 + 研究记录」；GitHub 仓库名只能 ASCII，所以中文名放在描述里。
+- 上传内容：README.md、LICENSE.md（MIT，不含游戏数据）、docs/ 两份交接文档、tools/ 下 scenario_gen.py、editor.py、run_editor.bat、lwc_decode.py、lwc_compress.py、export07list.py、research/scripts 219 个研究脚本、research/data 10 个派生数据表（officers07.txt、bases07.txt 等）。
+- 未上传：游戏原始 sceda07.N14、游戏 exe、第三方编辑器 Nobu14EditorPKTC 及其文档（viewer_docs）、原始 raw 二进制（太大且属游戏数据）。
+- 上传方式：GitHub 设备码授权（device flow）→ 得到 `repo` 权限 token（存于本机 `work/.github_token.txt`，未进仓库）；用 Git Data API 并行上传 239 个 blob 后建一次提交（避免空仓库 409，先 PUT `.gitkeep` 生成初始提交，再 PATCH ref）。
+- 提交：`群雄集結 武将随机重排工具 + 全部研究记录`。
+
+注意：仓库里的 `scenario_gen.py` 是**本机路径常量版**（ORIG_SCEN / LWC_COMP 等），换电脑需改；README 里已写明这几个常量。
